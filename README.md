@@ -11,7 +11,7 @@ CAFps/
 ├── index.html          Hub daftar game (game.rexxhayanasi.cv/)
 ├── vercel.json         Konfigurasi static Vercel (cleanUrls)
 └── shotfps/
-    └── index.html      Motion Shooter (game.rexxhayanasi.cv/shotfps/)
+    └── index.html      1 Shot Cowboy (game.rexxhayanasi.cv/shotfps/)
 ```
 
 Menambah game baru: buat folder `<nama-game>/index.html`, lalu tambahkan
@@ -51,9 +51,22 @@ Catatan:
 
 ## Game
 
-### Motion Shooter — `/shotfps/`
+### 1 Shot Cowboy — `/shotfps/`
 
-FPS satu file HTML. Bidik dan tembak pakai gerakan tangan lewat kamera
-(MediaPipe Pose Landmarker), atau mouse + keyboard sebagai fallback penuh.
-Pilih senjata, 5 misi cerita, mode Training dan Lawan Bot. Online belum
-aktif. Progres tersimpan di `localStorage` browser.
+Duel quick-draw koboi satu file HTML, best of 5 ronde. Tunggu sinyal
+TEMBAK, menembak sebelum sinyal adalah foul. Latihan lawan bot tiga tingkat
+atau online 1 vs 1 dengan kode room 5 karakter dan link undangan
+`?room=KODE`.
+
+Kontrol kamera memakai MediaPipe Pose Landmarker: tangan dominan turun di
+dekat pinggul untuk armed, sesudah sinyal angkat atau dorong tangan cepat
+untuk menembak. Preview kamera hanya tampil kecil saat kalibrasi, lalu
+disembunyikan total selama duel; di arena hanya indikator status tracking.
+Mouse, keyboard, dan tombol sentuh adalah fallback penuh.
+
+Online memakai signaling MQTT publik dan WebRTC DataChannel saja. Yang
+dikirim hanya event game: ready, sinkronisasi jam, jadwal sinyal, reaksi
+dan hasil tembakan, skor, serta rematch. Tidak ada track video atau audio
+kamera yang dikirim ke lawan, dan kamera lawan tidak pernah tampil di
+layar pemain. Statistik menang/kalah dan reaksi terbaik tersimpan di
+`localStorage` browser.
